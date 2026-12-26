@@ -1,4 +1,4 @@
-// ignore_for_file: sort_child_properties_last
+// ignore_for_file: deprecated_member_use, sort_child_properties_last
 
 import 'package:adhan/adhan.dart';
 import 'package:nor_al_eslam/constants/colors.dart';
