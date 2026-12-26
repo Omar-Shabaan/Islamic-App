@@ -1,3 +1,0 @@
--keep class com.dexterous.** { *; }
--keep class dev.fluttercommunity.** { *; }
--keep class io.flutter.plugins.** { *; }
