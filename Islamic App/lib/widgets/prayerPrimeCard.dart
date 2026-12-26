@@ -1,0 +1,216 @@
+// ignore_for_file: deprecated_member_use, unnecessary_string_interpolations
+
+import 'dart:async';
+import 'package:nor_al_eslam/constants/colors.dart';
+import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class Prayerprimecard extends StatefulWidget {
+  const Prayerprimecard({super.key});
+
+  @override
+  State<Prayerprimecard> createState() => _PrayerprimecardState();
+}
+
+class _PrayerprimecardState extends State<Prayerprimecard> {
+  final ValueNotifier<int> _secondsNotifier = ValueNotifier<int>(0);
+  final ValueNotifier<bool> _isAzanNowNotifier = ValueNotifier<bool>(false);
+  
+  String _currentAzanName = "";
+  int _currentAzanIcon = 0;
+  Timer? _logicTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _logicTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      _runPerformanceLogic();
+    });
+  }
+
+  @override
+  void dispose() {
+    _logicTimer?.cancel();
+    _secondsNotifier.dispose();
+    _isAzanNowNotifier.dispose();
+    super.dispose();
+  }
+
+  void _runPerformanceLogic() {
+    final state = context.read<PrayerCubit>().state;
+    final pt = state.prayerTimes;
+    if (pt == null) return;
+
+    final now = DateTime.now();
+    bool found = false;
+
+    final Map<String, DateTime> times = {
+      "الفجر": pt.fajr,
+      "الظهر": pt.dhuhr,
+      "العصر": pt.asr,
+      "المغرب": pt.maghrib,
+      "العشاء": pt.isha,
+    };
+
+    for (var entry in times.entries) {
+      final prayerTime = entry.value;
+      final endWindow = prayerTime.add(const Duration(minutes: 2));
+
+      if (now.isAfter(prayerTime) && now.isBefore(endWindow)) {
+        found = true;
+        _secondsNotifier.value = endWindow.difference(now).inSeconds;
+        
+        if (_isAzanNowNotifier.value == false || _currentAzanName != entry.key) {
+          _currentAzanName = entry.key;
+          _currentAzanIcon = _getIconIndexForPrayer(entry.key);
+          _isAzanNowNotifier.value = true;
+          setState(() {}); 
+        }
+        break; 
+      }
+    }
+
+    if (!found && _isAzanNowNotifier.value == true) {
+      _isAzanNowNotifier.value = false;
+      setState(() {}); 
+    }
+  }
+
+  int _getIconIndexForPrayer(String name) {
+    if (name.contains("فجر")) return 0;
+    if (name.contains("ظهر")) return 2;
+    if (name.contains("عصر")) return 3;
+    if (name.contains("مغرب")) return 4;
+    if (name.contains("عشاء")) return 5;
+    return 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<PrayerCubit>();
+    int arabWeekday = ((DateTime.now().weekday + 1) % 7 + 1);
+
+    return ValueListenableBuilder<bool>(
+      valueListenable: _isAzanNowNotifier,
+      builder: (context, isAzanNow, _) {
+        return Container(
+          padding: const EdgeInsets.all(16.0),
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: const AssetImage("assets/images/backgroundCard.png"),
+              fit: BoxFit.cover,
+              colorFilter: ColorFilter.mode(
+                Colors.black.withOpacity(0.75),
+                BlendMode.darken,
+              ),
+            ),
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  BlocSelector<PrayerCubit, PrayerState, String>(
+                    selector: (state) => state.cityName,
+                    builder: (context, cityName) {
+                      return Text(
+                        cityName,
+                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 25),
+                      );
+                    },
+                  ),
+                  const Icon(
+                    Icons.location_on_outlined,
+                    color: AppColors.accent,
+                    size: 30,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              BlocBuilder<PrayerCubit, PrayerState>(
+                builder: (context, state) {
+                  return Column(
+                    children: [
+                      Icon(
+                        cubit.prayerIcons[isAzanNow ? _currentAzanIcon : (state.nextPrayerIcon ?? 0)], 
+                        color: AppColors.icons, 
+                        size: 45,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        isAzanNow ? _currentAzanName : state.nextPrayerName,
+                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 45, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        isAzanNow ? "حان الآن موعد الصلاة" : "الصلاه القادمه بعد",
+                        style: TextStyle(
+                          color: AppColors.textSecondary, 
+                          fontSize: 16, 
+                          fontWeight: isAzanNow ? FontWeight.bold : FontWeight.normal,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      isAzanNow 
+                      ? ValueListenableBuilder<int>(
+                          valueListenable: _secondsNotifier,
+                          builder: (context, seconds, _) {
+                            int m = seconds ~/ 60;
+                            int s = seconds % 60;
+                            String timeStr = '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+                            return Text(
+                              timeStr, 
+                              style: const TextStyle(color: AppColors.accent, fontSize: 25, fontWeight: FontWeight.bold),
+                            );
+                          },
+                        )
+                      : BlocSelector<PrayerCubit, PrayerState, String>(
+                          selector: (state) => state.countdownText,
+                          builder: (context, countdown) {
+                            return Text(
+                              countdown, 
+                              style: const TextStyle(color: AppColors.accent, fontSize: 25, fontWeight: FontWeight.bold),
+                            );
+                          },
+                        ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "${cubit.daysNames[arabWeekday - 1]}",
+                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 30),
+                      ),
+                      BlocSelector<PrayerCubit, PrayerState, String>(
+                        selector: (state) => state.todayHijri?.toFormat("dd MMMM yyyy") ?? "",
+                        builder: (context, hijriDate) {
+                          return Text(
+                            hijriDate, 
+                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 26),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
