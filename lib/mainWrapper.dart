@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use, no_leading_underscores_for_local_identifiers
 
 import 'package:nor_al_eslam/screens/categoriesScreen.dart';
-import 'package:nor_al_eslam/screens/homePageScreen.dart';
+import 'package:nor_al_eslam/screens/HomePageScreen.dart';
 import 'package:nor_al_eslam/screens/qibla_screen.dart';
 import 'package:nor_al_eslam/screens/quran_index_screen.dart';
 import 'package:nor_al_eslam/screens/settingsScreen.dart';
