@@ -1,0 +1,24 @@
+# المرحلة الأولى: بناء التطبيق باستخدام بيئة Flutter
+FROM ghcr.io/cirruslabs/flutter:3.19.0 AS build
+
+# تحديد مسار العمل داخل الـ Container
+WORKDIR /app
+
+# نسخ ملفات المشروع بالكامل
+COPY . .
+
+# جلب الحزم وتفعيل بناء نسخة الويب
+RUN flutter pub get
+RUN flutter build web
+
+# المرحلة الثانية: تشغيل التطبيق باستخدام خادم Nginx
+FROM nginx:alpine
+
+# نسخ ملفات الويب المبنية من المرحلة الأولى إلى مجلد Nginx
+COPY --from=build /app/build/web /usr/share/nginx/html
+
+# فتح المنفذ 80 للإنترنت
+EXPOSE 80
+
+# تشغيل خادم Nginx
+CMD ["nginx", "-g", "daemon off;"]
