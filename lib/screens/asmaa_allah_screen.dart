@@ -1,11 +1,11 @@
-import 'package:nor_al_eslam/widgets/app_ui.dart';
+import 'package:sakina/widgets/app_ui.dart';
 // ignore_for_file: unnecessary_string_interpolations
 
 import 'dart:convert';
 
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
-import 'package:nor_al_eslam/models/asmaaAllahModel.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/cubit/prayer_cubit.dart';
+import 'package:sakina/models/asmaaAllahModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,12 +24,7 @@ class AsmaaAllahScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          "اسماء الله",
-        ),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text("اسماء الله"), centerTitle: true),
       body: FutureBuilder(
         future: readJsonData(),
         builder: (context, snapshot) {
@@ -48,16 +43,41 @@ class AsmaaAllahScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 final AsmaaAllahModel model = asmaaAllahList[index];
                 return AppCard(
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    CrescentBadge(child: Text("${model.id}")),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text("${model.name}", style: TextStyle(fontSize: context.read<PrayerCubit>().fontSize.toDouble() + 4, fontWeight: FontWeight.bold, color: AppColors.accent)),
-                        Text("${model.text}", style: TextStyle(fontSize: 15, height: 1.7, color: AppColors.textSecondary)),
-                      ]),
-                    ),
-                  ]),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CrescentBadge(child: Text("${model.id}")),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "${model.name}",
+                              style: TextStyle(
+                                fontSize:
+                                    context
+                                        .read<PrayerCubit>()
+                                        .fontSize
+                                        .toDouble() +
+                                    4,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.accent,
+                              ),
+                            ),
+                            Text(
+                              "${model.text}",
+                              style: TextStyle(
+                                fontSize: 15,
+                                height: 1.7,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 );
               },
             );

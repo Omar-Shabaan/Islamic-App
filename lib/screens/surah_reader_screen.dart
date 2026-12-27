@@ -1,13 +1,13 @@
-import 'package:nor_al_eslam/widgets/app_ui.dart';
-import 'package:nor_al_eslam/widgets/font_size_slider.dart';
+import 'package:sakina/widgets/app_ui.dart';
+import 'package:sakina/widgets/font_size_slider.dart';
 // ignore_for_file: deprecated_member_use, use_super_parameters, unnecessary_string_interpolations
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/cubit/prayer_cubit.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:quran/quran.dart' as quran;
 
@@ -393,23 +393,46 @@ class _SurahViewState extends State<_SurahView>
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 12),
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-          decoration: BoxDecoration(gradient: kEmerald, borderRadius: BorderRadius.circular(24)),
-          child: Row(children: [
-            const BackButton(color: Colors.white),
-            Expanded(
-              child: Column(children: [
-                Text('سورة ${quran.getSurahNameArabic(widget.surahNumber)}', style: const TextStyle(fontFamily: 'Uthmanic', fontSize: 22, color: Colors.white)),
-                Text('الجزء $_currentJuz • الحزب $_currentHizb', style: const TextStyle(fontSize: 12, color: Colors.white70)),
-              ]),
-            ),
-            IconButton(onPressed: () => showFontSizeSheet(context), icon: const Icon(Icons.format_size_rounded, color: kGold)),
-          ]),
+          decoration: BoxDecoration(
+            gradient: kEmerald,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Row(
+            children: [
+              const BackButton(color: Colors.white),
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      'سورة ${quran.getSurahNameArabic(widget.surahNumber)}',
+                      style: const TextStyle(
+                        fontFamily: 'Uthmanic',
+                        fontSize: 22,
+                        color: Colors.white,
+                      ),
+                    ),
+                    Text(
+                      'الجزء $_currentJuz • الحزب $_currentHizb',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                onPressed: () => showFontSizeSheet(context),
+                icon: const Icon(Icons.format_size_rounded, color: kGold),
+              ),
+            ],
+          ),
         ),
         Expanded(
           child: ScrollablePositionedList.builder(
             itemScrollController: _itemScrollController,
             itemPositionsListener: _itemPositionsListener,
-            padding: const EdgeInsets.symmetric(horizontal: 5 , vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
             itemCount: pageBlocks.length + 1,
             itemBuilder: (context, index) {
               if (index == 0) {
@@ -418,15 +441,43 @@ class _SurahViewState extends State<_SurahView>
                   children: [
                     const SizedBox(height: 8),
                     Container(
-                    margin: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
-                    padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 20),
-                    decoration: BoxDecoration(gradient: kEmerald, borderRadius: BorderRadius.circular(26), border: Border.all(color: kGold.withValues(alpha: 0.6))),
-                    child: Row(children: [
-                      const CustomPaint(size: Size(26, 26), painter: CrescentPainter(kGold)),
-                      Expanded(child: Text('سورة ${quran.getSurahNameArabic(widget.surahNumber)}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, fontFamily: 'Uthmanic', color: Colors.white))),
-                      const CustomPaint(size: Size(26, 26), painter: CrescentPainter(kGold)),
-                    ]),
-                  ),
+                      margin: const EdgeInsets.symmetric(
+                        vertical: 18,
+                        horizontal: 10,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 18,
+                        horizontal: 20,
+                      ),
+                      decoration: BoxDecoration(
+                        gradient: kEmerald,
+                        borderRadius: BorderRadius.circular(26),
+                        border: Border.all(color: kGold.withValues(alpha: 0.6)),
+                      ),
+                      child: Row(
+                        children: [
+                          const CustomPaint(
+                            size: Size(26, 26),
+                            painter: CrescentPainter(kGold),
+                          ),
+                          Expanded(
+                            child: Text(
+                              'سورة ${quran.getSurahNameArabic(widget.surahNumber)}',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 30,
+                                fontFamily: 'Uthmanic',
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          const CustomPaint(
+                            size: Size(26, 26),
+                            painter: CrescentPainter(kGold),
+                          ),
+                        ],
+                      ),
+                    ),
                     if (widget.surahNumber != 1 && widget.surahNumber != 9)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
@@ -439,7 +490,7 @@ class _SurahViewState extends State<_SurahView>
                                     .read<PrayerCubit>()
                                     .fontSize
                                     .toDouble() +
-                                  10.0,
+                                10.0,
                             fontFamily: 'Uthmanic',
                             color: AppColors.textPrimary.withOpacity(0.7),
                           ),
@@ -537,7 +588,7 @@ class _SurahViewState extends State<_SurahView>
                 textWidthBasis: TextWidthBasis.parent,
                 text: TextSpan(children: spans),
               );
-              
+
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

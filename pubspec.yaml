@@ -1,4 +1,4 @@
-name: nor_al_eslam
+name: sakina
 description: "islamic app"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -44,9 +44,7 @@ dependencies:
   hive_flutter: ^1.1.0
   geocoding: ^4.0.0
   flutter_bloc: ^9.1.1
-  flutter_launcher_icons: ^0.14.4
   flutter_compass: ^0.8.1
-  liquid_progress_indicator_v2: ^0.5.0
   flutter_local_notifications: ^20.1.0
   timezone: ^0.10.1
   flutter_timezone: ^5.0.2

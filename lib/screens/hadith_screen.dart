@@ -1,6 +1,6 @@
-import 'package:nor_al_eslam/widgets/app_ui.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/models/hadith_model.dart';
+import 'package:sakina/widgets/app_ui.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/models/hadith_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -17,12 +17,7 @@ class HadithScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          " 200 حديث من الصحيحين",
-        ),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(" 200 حديث من الصحيحين"), centerTitle: true),
       body: FutureBuilder<List<HadithModel>>(
         future: readHadithData(),
         builder: (context, snapshot) {
@@ -45,9 +40,16 @@ class HadithScreen extends StatelessWidget {
             return ListView.builder(
               itemCount: hadithList.length,
               itemBuilder: (context, index) {
-                final hadith = hadithList[index]; 
+                final hadith = hadithList[index];
 
-                return Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: HadithCard(title: hadith.narrator, body: hadith.text, footer: "رواه: ${hadith.source}"));
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: HadithCard(
+                    title: hadith.narrator,
+                    body: hadith.text,
+                    footer: "رواه: ${hadith.source}",
+                  ),
+                );
               },
             );
           }

@@ -1,12 +1,12 @@
 // ignore_for_file: deprecated_member_use, sort_child_properties_last
 
 import 'package:adhan/adhan.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
-import 'package:nor_al_eslam/utils/tabItems.dart';
-import 'package:nor_al_eslam/widgets/prayerPrimeCard.dart';
-import 'package:nor_al_eslam/widgets/prayerTimeCard.dart';
-import 'package:nor_al_eslam/widgets/tabwepWidget.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/cubit/prayer_cubit.dart';
+import 'package:sakina/utils/tabItems.dart';
+import 'package:sakina/widgets/prayerPrimeCard.dart';
+import 'package:sakina/widgets/prayerTimeCard.dart';
+import 'package:sakina/widgets/tabwepWidget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -39,12 +39,13 @@ class Homepagescreen extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: TabItems.getTabItems().length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      mainAxisSpacing: 8,
-                      crossAxisSpacing: 8,
-                      mainAxisExtent: 100,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 4,
+                          mainAxisSpacing: 8,
+                          crossAxisSpacing: 8,
+                          mainAxisExtent: 100,
+                        ),
                     itemBuilder: (context, index) {
                       final item = TabItems.getTabItems()[index];
                       return Tabwepwidget(

@@ -2,8 +2,8 @@
 import 'dart:async';
 
 import 'package:adhan/adhan.dart';
-import 'package:nor_al_eslam/services/notification_helper.dart';
-import 'package:nor_al_eslam/services/user_location.dart';
+import 'package:sakina/services/notification_helper.dart';
+import 'package:sakina/services/user_location.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';

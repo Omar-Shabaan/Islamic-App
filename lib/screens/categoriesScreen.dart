@@ -1,10 +1,10 @@
-import 'package:nor_al_eslam/widgets/app_ui.dart';
+import 'package:sakina/widgets/app_ui.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/models/ad3ya_azkar_model.dart';
-import 'package:nor_al_eslam/widgets/ad3ya_zikrCard.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/models/ad3ya_azkar_model.dart';
+import 'package:sakina/widgets/ad3ya_zikrCard.dart';
 
 class Categoriesscreen extends StatefulWidget {
   const Categoriesscreen({super.key});
@@ -26,12 +26,16 @@ class _CategoriesscreenState extends State<Categoriesscreen> {
 
   Future<void> _loadData() async {
     try {
-      final String response = await rootBundle.loadString('assets/data/ad3ya_azkar.json');
+      final String response = await rootBundle.loadString(
+        'assets/data/ad3ya_azkar.json',
+      );
       final List<dynamic> data = json.decode(response);
-      
+
       if (mounted) {
         setState(() {
-          _categoriesList = data.map((e) => Ad3yaAzkarModel.fromJson(e)).toList();
+          _categoriesList = data
+              .map((e) => Ad3yaAzkarModel.fromJson(e))
+              .toList();
           _isLoading = false;
         });
       }
@@ -48,12 +52,7 @@ class _CategoriesscreenState extends State<Categoriesscreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          "أدعية و أذكار",
-        ),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text("أدعية و أذكار"), centerTitle: true),
       body: _buildBody(),
     );
   }
@@ -72,12 +71,15 @@ class _CategoriesscreenState extends State<Categoriesscreen> {
     }
 
     return ListView.builder(
-      physics: const BouncingScrollPhysics(), 
+      physics: const BouncingScrollPhysics(),
       itemCount: _categoriesList!.length,
       itemBuilder: (context, index) {
         final model = _categoriesList![index];
-        
-        return Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Ad3yaZikrcard(ad3yaAzkarModel: model));
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Ad3yaZikrcard(ad3yaAzkarModel: model),
+        );
       },
     );
   }

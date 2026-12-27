@@ -1,7 +1,7 @@
-import 'package:nor_al_eslam/widgets/app_ui.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/models/ad3ya_azkar_model.dart';
-import 'package:nor_al_eslam/screens/ad3ya_azkar_screen.dart';
+import 'package:sakina/widgets/app_ui.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/models/ad3ya_azkar_model.dart';
+import 'package:sakina/screens/ad3ya_azkar_screen.dart';
 import 'package:flutter/material.dart';
 
 class Ad3yaZikrcard extends StatefulWidget {
@@ -13,7 +13,6 @@ class Ad3yaZikrcard extends StatefulWidget {
 }
 
 class _Ad3yaZikrcardState extends State<Ad3yaZikrcard> {
-
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -28,12 +27,29 @@ class _Ad3yaZikrcardState extends State<Ad3yaZikrcard> {
           ),
         );
       },
-      child: Row(children: [
-        CrescentBadge(child: Icon(Icons.mosque_rounded, size: 16, color: AppColors.accent)),
-        const SizedBox(width: 14),
-        Expanded(child: Text(widget.ad3yaAzkarModel.category, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary))),
-        Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
-      ]),
+      child: Row(
+        children: [
+          CrescentBadge(
+            child: Icon(
+              Icons.mosque_rounded,
+              size: 16,
+              color: AppColors.accent,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              widget.ad3yaAzkarModel.category,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+          Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+        ],
+      ),
     );
   }
 }

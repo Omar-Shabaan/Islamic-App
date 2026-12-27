@@ -1,6 +1,6 @@
 import 'package:adhan/adhan.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/cubit/prayer_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -33,7 +33,10 @@ class EditPrayerAdjustmentsWidget extends StatelessWidget {
             icon: Icon(Icons.add),
             color: AppColors.textPrimary,
             onPressed: () {
-              context.read<PrayerCubit>().changePrayerAdjustments(prayerType, value + 1);
+              context.read<PrayerCubit>().changePrayerAdjustments(
+                prayerType,
+                value + 1,
+              );
             },
           ),
           Text(
@@ -48,7 +51,10 @@ class EditPrayerAdjustmentsWidget extends StatelessWidget {
             icon: Icon(Icons.remove),
             color: AppColors.textPrimary,
             onPressed: () {
-              context.read<PrayerCubit>().changePrayerAdjustments(prayerType, value - 1);
+              context.read<PrayerCubit>().changePrayerAdjustments(
+                prayerType,
+                value - 1,
+              );
             },
           ),
         ],

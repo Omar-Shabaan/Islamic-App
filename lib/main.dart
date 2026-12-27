@@ -1,15 +1,15 @@
 // ignore_for_file: avoid_single_cascade_in_expression_statements, unnecessary_import
 import 'package:hijri/hijri_calendar.dart';
-import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
-import 'package:nor_al_eslam/cubit/sebha_cubit.dart';
-import 'package:nor_al_eslam/mainWrapper.dart';
-import 'package:nor_al_eslam/services/notification_helper.dart';
+import 'package:sakina/cubit/prayer_cubit.dart';
+import 'package:sakina/cubit/sebha_cubit.dart';
+import 'package:sakina/mainWrapper.dart';
+import 'package:sakina/services/notification_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:nor_al_eslam/services/permission_service.dart';
+import 'package:sakina/services/permission_service.dart';
 import 'constants/colors.dart';
 import 'constants/app_theme.dart';
 
@@ -47,7 +47,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
-          title: 'نور الاسلام',
+          title: 'سَكينة',
           locale: const Locale('ar'),
           supportedLocales: const [Locale('ar')],
           localizationsDelegates: const [
@@ -62,10 +62,9 @@ class MyApp extends StatelessWidget {
           builder: (context, child) => ThemeSync(
             brightness: Theme.of(context).brightness,
             child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                textScaler: TextScaler.noScaling,
-                boldText: false,
-              ),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.noScaling, boldText: false),
               child: child!,
             ),
           ),

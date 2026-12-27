@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/screens/surah_reader_screen.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/screens/surah_reader_screen.dart';
 import 'package:quran/quran.dart' as quran;
 
 class SavedVersesScreen extends StatelessWidget {
@@ -16,12 +16,12 @@ class SavedVersesScreen extends StatelessWidget {
       appBar: AppBar(
         elevation: 0,
         centerTitle: true,
-        title: Text(
-          'الآيات المحفوظة',
-        ),
+        title: Text('الآيات المحفوظة'),
       ),
       body: ValueListenableBuilder(
-        valueListenable: Hive.box('bookmarks').listenable(keys: ['saved_verses_list']),
+        valueListenable: Hive.box(
+          'bookmarks',
+        ).listenable(keys: ['saved_verses_list']),
         builder: (context, Box box, _) {
           List savedVerses = box.get('saved_verses_list', defaultValue: []);
 
@@ -30,7 +30,11 @@ class SavedVersesScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.bookmark_border, size: 80, color: AppColors.textSecondary.withOpacity(0.5)),
+                  Icon(
+                    Icons.bookmark_border,
+                    size: 80,
+                    color: AppColors.textSecondary.withOpacity(0.5),
+                  ),
                   const SizedBox(height: 15),
                   Text(
                     'لا توجد آيات محفوظة بعد',
@@ -52,11 +56,13 @@ class SavedVersesScreen extends StatelessWidget {
               var item = savedVerses[index];
               int surah = item['surah'];
               int verse = item['verse'];
-              
+
               return Card(
                 color: AppColors.cardBackground,
                 margin: const EdgeInsets.only(bottom: 15),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.all(15),
                   child: Column(
@@ -75,7 +81,10 @@ class SavedVersesScreen extends StatelessWidget {
                             ),
                           ),
                           IconButton(
-                            icon: Icon(Icons.delete_outline, color: Colors.red[400]),
+                            icon: Icon(
+                              Icons.delete_outline,
+                              color: Colors.red[400],
+                            ),
                             onPressed: () {
                               savedVerses.removeAt(index);
                               box.put('saved_verses_list', savedVerses);
@@ -108,14 +117,20 @@ class SavedVersesScreen extends StatelessWidget {
                         ),
                         icon: const Icon(Icons.menu_book, size: 20),
                         label: const Text(
-                          'الذهاب للآيه', 
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                          'الذهاب للآيه',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
                         ),
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => SurahReaderScreen(initialSurah: surah , targetVerse: verse,),
+                              builder: (context) => SurahReaderScreen(
+                                initialSurah: surah,
+                                targetVerse: verse,
+                              ),
                             ),
                           );
                         },

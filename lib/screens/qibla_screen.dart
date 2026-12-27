@@ -3,8 +3,8 @@
 import 'dart:math' as math;
 
 import 'package:adhan/adhan.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/cubit/prayer_cubit.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/cubit/prayer_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_compass/flutter_compass.dart';
@@ -21,9 +21,7 @@ class QiblaScreen extends StatelessWidget {
     if (prayerTimes == null) {
       return Scaffold(
         appBar: AppBar(title: const Text("اتجاه القبلة")),
-        body: Center(
-          child: CircularProgressIndicator(color: AppColors.accent),
-        ),
+        body: Center(child: CircularProgressIndicator(color: AppColors.accent)),
       );
     }
 
@@ -71,7 +69,7 @@ class QiblaScreen extends StatelessWidget {
                   'assets/images/kaabaBackground.jpg',
                   width: 400,
                   height: 200,
-                  fit: BoxFit.cover
+                  fit: BoxFit.cover,
                 ),
                 const SizedBox(height: 20),
                 Text(
@@ -79,11 +77,13 @@ class QiblaScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 40,
                     fontWeight: FontWeight.bold,
-                    color: angleDiff.abs().toStringAsFixed(0) == '0' ? AppColors.accent : AppColors.textPrimary,
+                    color: angleDiff.abs().toStringAsFixed(0) == '0'
+                        ? AppColors.accent
+                        : AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 25),
-                
+
                 Flexible(
                   child: Stack(
                     alignment: Alignment.center,
@@ -95,7 +95,9 @@ class QiblaScreen extends StatelessWidget {
                           height: 400,
                           child: Icon(
                             FlutterIslamicIcons.qibla,
-                            color: angleDiff.abs().toStringAsFixed(0) == '0' ? AppColors.accent : AppColors.textSecondary,
+                            color: angleDiff.abs().toStringAsFixed(0) == '0'
+                                ? AppColors.accent
+                                : AppColors.textSecondary,
                             size: 400,
                           ),
                         ),

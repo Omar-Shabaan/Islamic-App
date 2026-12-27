@@ -1,4 +1,4 @@
-import 'package:nor_al_eslam/constants/colors.dart';
+import 'package:sakina/constants/colors.dart';
 import 'package:flutter/material.dart';
 
 class Tabwepwidget extends StatelessWidget {
@@ -6,7 +6,12 @@ class Tabwepwidget extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  const Tabwepwidget({super.key, required this.icon, required this.label, required this.onTap});
+  const Tabwepwidget({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +32,12 @@ class Tabwepwidget extends StatelessWidget {
                 maxLines: 2,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.2, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 13,
+                  height: 1.2,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),

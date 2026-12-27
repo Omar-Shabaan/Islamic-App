@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:nor_al_eslam/screens/asmaa_allah_screen.dart';
-import 'package:nor_al_eslam/screens/categoriesScreen.dart';
-import 'package:nor_al_eslam/screens/hadith40_screen.dart';
-import 'package:nor_al_eslam/screens/hadith_screen.dart';
-import 'package:nor_al_eslam/screens/hajj_screen.dart';
-import 'package:nor_al_eslam/screens/qibla_screen.dart';
-import 'package:nor_al_eslam/screens/quran_index_screen.dart';
-import 'package:nor_al_eslam/screens/sebha_screen.dart';
+import 'package:sakina/screens/asmaa_allah_screen.dart';
+import 'package:sakina/screens/categoriesScreen.dart';
+import 'package:sakina/screens/hadith40_screen.dart';
+import 'package:sakina/screens/hadith_screen.dart';
+import 'package:sakina/screens/hajj_screen.dart';
+import 'package:sakina/screens/qibla_screen.dart';
+import 'package:sakina/screens/quran_index_screen.dart';
+import 'package:sakina/screens/sebha_screen.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
-import 'package:nor_al_eslam/screens/taqweem_screen.dart';
-import 'package:nor_al_eslam/screens/umrah_screen.dart';
+import 'package:sakina/screens/taqweem_screen.dart';
+import 'package:sakina/screens/umrah_screen.dart';
 
 class TabItems {
   static List<Map<String, dynamic>> getTabItems() {
@@ -55,15 +55,15 @@ class TabItems {
         "page": const Hadith40Screen(),
       },
       {
-        "label" : "مناسك الحج",
-        "icon" : FlutterIslamicIcons.solidKaaba,
-        "page" : const HajjScreen(),
+        "label": "مناسك الحج",
+        "icon": FlutterIslamicIcons.solidKaaba,
+        "page": const HajjScreen(),
       },
       {
-        "label" : "مناسك العمرة",
-        "icon" : FlutterIslamicIcons.kaaba,
-        "page" : const UmrahScreen(),
-      }
+        "label": "مناسك العمرة",
+        "icon": FlutterIslamicIcons.kaaba,
+        "page": const UmrahScreen(),
+      },
     ];
   }
 }

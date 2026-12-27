@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/models/hajj_model.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/models/hajj_model.dart';
 
 class HajjScreen extends StatefulWidget {
   const HajjScreen({super.key});
@@ -68,7 +68,8 @@ class _HajjScreenState extends State<HajjScreen> {
             tabAlignment: TabAlignment.start,
             dividerColor: Colors.transparent,
             isScrollable: true,
-            indicatorColor: const Color(0xFFE6B84C), unselectedLabelColor: Colors.white70,
+            indicatorColor: const Color(0xFFE6B84C),
+            unselectedLabelColor: Colors.white70,
             labelColor: const Color(0xFFE6B84C),
             tabs: [
               Tab(text: 'معلومات عامة'),
@@ -256,7 +257,11 @@ class _HajjScreenState extends State<HajjScreen> {
               if (ritual.importantNote != null)
                 _buildAlertBox(ritual.importantNote!),
               if (ritual.note != null) _buildAlertBox(ritual.note!),
-              if (ritual.description != null) Text(ritual.description! , style: TextStyle(color: AppColors.textSecondary),),
+              if (ritual.description != null)
+                Text(
+                  ritual.description!,
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
             ],
           ),
         );
@@ -281,9 +286,15 @@ class _HajjScreenState extends State<HajjScreen> {
                 ),
                 title: Text(
                   e.violation,
-                  style: TextStyle(fontWeight: FontWeight.bold , color: AppColors.textPrimary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
-                subtitle: Text(e.expiation , style: TextStyle(color: AppColors.textSecondary),),
+                subtitle: Text(
+                  e.expiation,
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
               ),
             ),
           ),
@@ -345,9 +356,15 @@ class _HajjScreenState extends State<HajjScreen> {
           children: [
             TextSpan(
               text: '$label ',
-              style: TextStyle(fontWeight: FontWeight.bold , color: AppColors.accent),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: AppColors.accent,
+              ),
             ),
-            TextSpan(text: value , style: TextStyle(color: AppColors.textSecondary)),
+            TextSpan(
+              text: value,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
           ],
         ),
       ),

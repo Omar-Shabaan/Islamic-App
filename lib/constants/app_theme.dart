@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
+import 'package:sakina/constants/colors.dart';
 
 class AppTheme {
   AppTheme._();
@@ -21,7 +21,12 @@ class AppTheme {
       ),
     );
     return base.copyWith(
-      pageTransitionsTheme: const PageTransitionsTheme(builders: {TargetPlatform.android: CupertinoPageTransitionsBuilder(), TargetPlatform.iOS: CupertinoPageTransitionsBuilder()}),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       scaffoldBackgroundColor: AppColors.background,
       appBarTheme: const AppBarTheme(
         backgroundColor: Color(0xFF17483C),
@@ -29,9 +34,16 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(bottom: Radius.circular(28))),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+        ),
         iconTheme: IconThemeData(color: Color(0xFFE6B84C)),
-        titleTextStyle: TextStyle(fontFamily: 'Tajawal', fontSize: 21, fontWeight: FontWeight.bold, color: Colors.white),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Tajawal',
+          fontSize: 21,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.cardBackground,

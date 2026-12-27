@@ -1,11 +1,11 @@
-import 'package:nor_al_eslam/widgets/app_ui.dart';
+import 'package:sakina/widgets/app_ui.dart';
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
 import 'package:flutter_islamic_icons/flutter_islamic_icons.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/screens/saved_verses_screen.dart';
-import 'package:nor_al_eslam/screens/surah_reader_screen.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/screens/saved_verses_screen.dart';
+import 'package:sakina/screens/surah_reader_screen.dart';
 import 'package:quran/quran.dart' as quran;
 
 class QuranIndexScreen extends StatefulWidget {
@@ -45,9 +45,7 @@ class _QuranIndexScreenState extends State<QuranIndexScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text(
-          'القرآن الكريم',
-        ),
+        title: const Text('القرآن الكريم'),
         centerTitle: true,
         elevation: 0,
         actions: [
@@ -103,25 +101,46 @@ class _QuranIndexScreenState extends State<QuranIndexScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: AppCard(
               onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      SurahReaderScreen(initialSurah: surahNumber),
-                ),
-              );
-            },
-              child: Row(children: [
-                CrescentBadge(child: Text("$surahNumber")),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(quran.getSurahNameArabic(surahNumber), style: TextStyle(fontFamily: 'Uthmanic', fontSize: 23, color: AppColors.textPrimary)),
-                    Text('${isMakkah ? 'مكية' : 'مدنية'} • آياتها ${quran.getVerseCount(surahNumber)}', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
-                  ]),
-                ),
-                Text(quran.getSurahName(surahNumber), style: TextStyle(color: AppColors.accent, fontSize: 13)),
-              ]),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        SurahReaderScreen(initialSurah: surahNumber),
+                  ),
+                );
+              },
+              child: Row(
+                children: [
+                  CrescentBadge(child: Text("$surahNumber")),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          quran.getSurahNameArabic(surahNumber),
+                          style: TextStyle(
+                            fontFamily: 'Uthmanic',
+                            fontSize: 23,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          '${isMakkah ? 'مكية' : 'مدنية'} • آياتها ${quran.getVerseCount(surahNumber)}',
+                          style: TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    quran.getSurahName(surahNumber),
+                    style: TextStyle(color: AppColors.accent, fontSize: 13),
+                  ),
+                ],
+              ),
             ),
           );
         },

@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:nor_al_eslam/constants/colors.dart';
-import 'package:nor_al_eslam/models/umrah_model.dart';
+import 'package:sakina/constants/colors.dart';
+import 'package:sakina/models/umrah_model.dart';
 
 class UmrahScreen extends StatefulWidget {
   const UmrahScreen({super.key});
@@ -24,8 +24,9 @@ class _UmrahScreenState extends State<UmrahScreen> {
 
   Future<void> _loadData() async {
     try {
-      final String response =
-          await rootBundle.loadString('assets/data/umrah.json');
+      final String response = await rootBundle.loadString(
+        'assets/data/umrah.json',
+      );
       final data = json.decode(response);
       if (mounted) {
         setState(() {
@@ -46,21 +47,15 @@ class _UmrahScreenState extends State<UmrahScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (_error != null) {
-      return Scaffold(
-        body: Center(child: Text('Error: $_error')),
-      );
+      return Scaffold(body: Center(child: Text('Error: $_error')));
     }
 
     if (_umrahModel == null) {
-      return const Scaffold(
-        body: Center(child: Text('لا توجد بيانات')),
-      );
+      return const Scaffold(body: Center(child: Text('لا توجد بيانات')));
     }
 
     return DefaultTabController(
@@ -73,7 +68,8 @@ class _UmrahScreenState extends State<UmrahScreen> {
             tabAlignment: TabAlignment.start,
             dividerColor: Colors.transparent,
             isScrollable: true,
-            indicatorColor: const Color(0xFFE6B84C), unselectedLabelColor: Colors.white70,
+            indicatorColor: const Color(0xFFE6B84C),
+            unselectedLabelColor: Colors.white70,
             labelColor: const Color(0xFFE6B84C),
             tabs: [
               Tab(text: 'معلومات عامة'),
@@ -149,44 +145,39 @@ class _UmrahScreenState extends State<UmrahScreen> {
             children: [
               Text(
                 ritual.description,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.textSecondary,
-                ),
+                style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 12),
               if (ritual.miqats != null) ...[
                 _buildSectionHeader('الاماكن'),
                 ...ritual.miqats!.toList().map(
-                      (m) => Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.location_on,
-                              size: 16,
-                              color: AppColors.icons,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              '${m.key}: ',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.accent,
-                              ),
-                            ),
-                            Expanded(
-                              child: Text(
-                                m.value,
-                                style: TextStyle(
-                                  color: AppColors.textSecondary,
-                                ),
-                              ),
-                            ),
-                          ],
+                  (m) => Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.location_on,
+                          size: 16,
+                          color: AppColors.icons,
                         ),
-                      ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '${m.key}: ',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.accent,
+                          ),
+                        ),
+                        Expanded(
+                          child: Text(
+                            m.value,
+                            style: TextStyle(color: AppColors.textSecondary),
+                          ),
+                        ),
+                      ],
                     ),
+                  ),
+                ),
               ],
               if (ritual.actions != null) ...[
                 _buildSectionHeader('الأعمال'),
@@ -222,18 +213,12 @@ class _UmrahScreenState extends State<UmrahScreen> {
                 _buildBulletList(ritual.conditions!),
               ],
               if (ritual.duaBetweenCorners != null)
-                _buildInfoRow(
-                  'الدعاء بين الركنين:',
-                  ritual.duaBetweenCorners!,
-                ),
+                _buildInfoRow('الدعاء بين الركنين:', ritual.duaBetweenCorners!),
               if (ritual.location != null)
                 _buildInfoRow('المكان:', ritual.location!),
               if (ritual.recitation != null) ...[
                 _buildSectionHeader('القراءة في الركعتين'),
-                _buildInfoRow(
-                  'الركعة الأولى:',
-                  ritual.recitation!.firstRakah,
-                ),
+                _buildInfoRow('الركعة الأولى:', ritual.recitation!.firstRakah),
                 _buildInfoRow(
                   'الركعة الثانية:',
                   ritual.recitation!.secondRakah,
@@ -426,10 +411,7 @@ class _UmrahScreenState extends State<UmrahScreen> {
           const Icon(Icons.lightbulb_outline, color: Colors.orange),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              text,
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
+            child: Text(text, style: TextStyle(color: AppColors.textSecondary)),
           ),
         ],
       ),
